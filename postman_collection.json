@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "LearnPulse - Online Learning Platform REST API",
+    "description": "Complete REST API collection for courses, lessons, enrollments, dynamic progress tracking, quizzes, and badges.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login as Student (Alex Mercer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@demo.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login as Instructor (Prof. Sarah Connor)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"instructor@demo.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login as Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@demo.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Register New Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Learner\",\n  \"email\": \"learner@demo.com\",\n  \"password\": \"password123\",\n  \"role\": \"ROLE_STUDENT\",\n  \"bio\": \"Learning Java & Spring\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Courses & Syllabus",
+      "item": [
+        {
+          "name": "Get All Published Courses",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/courses", "host": ["{{baseUrl}}"], "path": ["courses"] }
+          }
+        },
+        {
+          "name": "Get Course Details with Lessons & Syllabus",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/courses/1", "host": ["{{baseUrl}}"], "path": ["courses", "1"] }
+          }
+        },
+        {
+          "name": "Create Course (Instructor/Admin only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cloud Native Microservices with Spring Boot 3\",\n  \"description\": \"Master Docker, Kubernetes, and Spring Cloud\",\n  \"category\": \"Cloud & DevOps\",\n  \"level\": \"Advanced\",\n  \"thumbnailUrl\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97\",\n  \"published\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/courses", "host": ["{{baseUrl}}"], "path": ["courses"] }
+          }
+        },
+        {
+          "name": "Add Lesson to Course (Instructor/Admin only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"11. Advanced Reactor Core and Reactive Streams\",\n  \"description\": \"Non-blocking backpressure mechanisms in Spring WebFlux\",\n  \"contentType\": \"VIDEO\",\n  \"videoUrl\": \"https://www.youtube.com/embed/grEKMHGYyns\",\n  \"content\": \"# Reactive Programming in Spring\\n\\nMono and Flux examples...\",\n  \"durationMinutes\": 30,\n  \"orderIndex\": 11,\n  \"isFreePreview\": false\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/courses/1/lessons", "host": ["{{baseUrl}}"], "path": ["courses", "1", "lessons"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Enrollments & Dynamic Progress (40% Demo)",
+      "item": [
+        {
+          "name": "Get My Enrollments (Student)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/enrollments/my", "host": ["{{baseUrl}}"], "path": ["enrollments", "my"] }
+          }
+        },
+        {
+          "name": "Enroll in Course (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/enrollments/courses/2", "host": ["{{baseUrl}}"], "path": ["enrollments", "courses", "2"] }
+          }
+        },
+        {
+          "name": "Toggle Lesson 5 Complete (Advances to 50%)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completed\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/progress/lessons/5/toggle", "host": ["{{baseUrl}}"], "path": ["progress", "lessons", "5", "toggle"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Automatically Graded Quizzes",
+      "item": [
+        {
+          "name": "Get Quiz for Course",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/quizzes/course/1", "host": ["{{baseUrl}}"], "path": ["quizzes", "course", "1"] }
+          }
+        },
+        {
+          "name": "Submit Quiz Answers & Auto-Grade",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": {\n    \"1\": 1,\n    \"2\": 5,\n    \"3\": 9,\n    \"4\": 13\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/quizzes/1/submit", "host": ["{{baseUrl}}"], "path": ["quizzes", "1", "submit"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Badges & Achievements",
+      "item": [
+        {
+          "name": "Get All System Badges",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/badges/all", "host": ["{{baseUrl}}"], "path": ["badges", "all"] }
+          }
+        },
+        {
+          "name": "Get Student's Earned Badges",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/badges/my", "host": ["{{baseUrl}}"], "path": ["badges", "my"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Instructor & Admin Portals",
+      "item": [
+        {
+          "name": "Instructor: View Student Progress for Course",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/instructor/courses/1/students", "host": ["{{baseUrl}}"], "path": ["instructor", "courses", "1", "students"] }
+          }
+        },
+        {
+          "name": "Admin: Platform Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/analytics", "host": ["{{baseUrl}}"], "path": ["admin", "analytics"] }
+          }
+        },
+        {
+          "name": "Admin: Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/users", "host": ["{{baseUrl}}"], "path": ["admin", "users"] }
+          }
+        },
+        {
+          "name": "Admin: Update User Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"ROLE_INSTRUCTOR\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/users/4/role", "host": ["{{baseUrl}}"], "path": ["admin", "users", "4", "role"] }
+          }
+        }
+      ]
+    }
+  ]
+}
